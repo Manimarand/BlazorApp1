@@ -1,0 +1,26 @@
+﻿@page "/home"
+@using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage
+@inject Idataservice _data
+@inject ISessionManager Session
+@inject ProtectedSessionStorage ProtectedSessionStore
+<PageTitle>Home</PageTitle>
+
+<h1>@_data.Name</h1>
+<h2>@_data.Description</h2>
+Welcome to your new app.: @username
+@code{
+
+    public string username { get; set; }
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await ProtectedSessionStore.GetAsync<string>("myKey");
+
+        username= result.Success ? result.Value : "Not found";
+
+        if (Session.TryGet<string>("UserName", out var name))
+        {
+            username = name;
+        }
+    }
+
+}

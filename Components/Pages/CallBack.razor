@@ -1,0 +1,24 @@
+﻿@page "/callback"
+@using Microsoft.AspNetCore.WebUtilities
+
+<h3>CallBack : @Text</h3>
+
+@code {
+        [Parameter]
+        public string Text { get; set; }
+
+        [Inject]
+        NavigationManager Navigation { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+
+        // var uri = Navigation.Uri;
+        // var URl = new Uri(uri);
+        // var t = QueryHelpers.ParseQuery(URl.Query);
+        
+            Navigation.NavigateTo("/Home");
+
+       
+    }
+}
